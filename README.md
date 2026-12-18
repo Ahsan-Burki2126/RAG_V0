@@ -15,7 +15,7 @@ If the documents do not cover the question, it says "I don't know".
 4. Clone and run:
 
 ```
-git clone <repo-link>
+git clone https://github.com/Ahsan-Burki2126/RAG_V0.git
 cd <repo-folder>
 uv run ask.py "How many days of paid time off do employees get?"
 ```
