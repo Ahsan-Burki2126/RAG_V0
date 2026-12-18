@@ -18,6 +18,7 @@ If the documents do not cover the question, it says "I don't know".
 git clone https://github.com/Ahsan-Burki2126/RAG_V0.git
 cd <repo-folder>
 uv run ask.py "How many days of paid time off do employees get?"
+Loom vide : https://www.loom.com/share/28d29a24c91d4a29aaa40fe9316d50c1
 ```
 
 The first run downloads the embedding model and builds the index automatically
