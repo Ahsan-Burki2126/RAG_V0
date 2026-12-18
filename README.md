@@ -12,14 +12,16 @@ If the documents do not cover the question, it says "I don't know".
 3. Set the key as an environment variable in your terminal. Never put it in a file or commit it.
    - Git Bash / Mac / Linux: `export GEMINI_API_KEY="your-key"`
    - Windows PowerShell: `$env:GEMINI_API_KEY="your-key"`
-4. Clone and run:
+4. 4. Clone and run:
 
 ```
 git clone https://github.com/Ahsan-Burki2126/RAG_V0.git
-cd RAG Assignment 1
+cd RAG_V0
 uv run ask.py "How many days of paid time off do employees get?"
-Loom vide : https://www.loom.com/share/28d29a24c91d4a29aaa40fe9316d50c1
 ```
+
+Repo: [github.com/Ahsan-Burki2126/RAG_V0](https://github.com/Ahsan-Burki2126/RAG_V0)
+Demo video (under 2 minutes): [Watch on Loom](https://www.loom.com/share/28d29a24c91d4a29aaa40fe9316d50c1)
 
 The first run downloads the embedding model and builds the index automatically
 (about a minute). Later runs are fast. To force a rebuild, delete the `index/` folder.
