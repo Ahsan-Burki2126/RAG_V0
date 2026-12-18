@@ -1,5 +1,13 @@
+
+
 from load import load
 from chunk import chunk
+
+import json
+import numpy as np 
+from pathlib import Path
+from sentence_transformers import SentenceTransformer
+
 
 def build_records(folder="docs"):
     records = []
@@ -12,11 +20,22 @@ def build_records(folder="docs"):
 
     return records
 
-#if call from the same file instead of the main file. 
 
-if __name__ =="__main__":
-     records = build_records()
-     print(f"records: {len(records)}")
-     print(records[0]["id"])
-     print(records[1]["id"])
-     print(records[49]["id"])
+#building index (embeddings)
+
+def build_index(folder="docs", out="index"):
+    records = build_records(folder)
+    model = SentenceTransformer("all-MiniLM-L6-v2")
+    vecs = model.encode([r["text"] for r in records], normalize_embeddings=True)
+    Path(out).mkdir(exist_ok=True)
+    np.save(Path(out) / "vectors.npy", vecs)
+    with open(Path(out) / "chunks.json", "w", encoding="utf-8") as f:
+        json.dump(records, f, ensure_ascii=False)
+    return records, vecs
+
+if __name__ == "__main__":
+    records, vecs = build_index()
+    print(vecs.shape)    
+
+
+
